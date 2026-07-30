@@ -1,9 +1,8 @@
-"""
-demo-service — intentionally buggy billing + user service.
-
-This is the TARGET repository that self-healing-prod monitors and fixes.
-It contains two seeded bugs for the hackathon demo.
-
+def charge(body):
+    discount = body.get("discount_code", "")
+    amount = body["amount"]
+    if discount == "SAVE5":
+        amount -= 500
 Bug #1 — POST /billing/charge
   body["discount_code"] raises KeyError when field is absent.
   Trigger: curl -X POST localhost:5001/billing/charge \
