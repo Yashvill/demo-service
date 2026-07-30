@@ -27,8 +27,8 @@ USERS = {
 @app.post("/billing/charge")
 def charge():
     body = request.get_json() or {}
-    # BUG #1: raises KeyError when discount_code is missing from payload
-    discount_code = body["discount_code"]
+    # Fixed: use .get() with default empty string for optional field
+    discount_code = body.get("discount_code", "")
     amount_cents = body.get("amount_cents", 0)
     discount = 500 if discount_code == "SAVE5" else 0
     return jsonify({"charged_cents": max(0, amount_cents - discount)})
